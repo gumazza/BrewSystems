@@ -2,6 +2,8 @@
 
 Rascunho da parte de software. Explica como manusear o controlador pela tela e pela página do celular ou do computador.
 
+Antes da primeira brassagem, faça o Auto-PID. O passo a passo está no capítulo 5.
+
 Ainda não descreve instalação elétrica, ligações nem peças. Esses capítulos entram numa revisão seguinte, depois de aprovados.
 
 O visor do Brassero tem quatro linhas. A linha de baixo muda o tempo todo: ela diz o que cada botão faz naquela tela. Sempre leia essa linha antes de apertar.
@@ -78,7 +80,7 @@ O menu tem cinco entradas. Sobe e Desce mudam o item. Entrar abre. Para voltar �
 
 | Item do menu | Para que serve |
 | --- | --- |
-| PID -- PWM | Números que fazem o aquecimento segurar a temperatura. Saem ajustados de fábrica. |
+| PID -- PWM | Valores de P, I e D. O Auto-PID grava os primeiros. O ajuste fino vem com o uso. |
 | PARAMETROS | Unidade, fervura, bomba em cada fase e perguntas que o controlador faz no meio da brassagem |
 | CONFIG AUTOMATICO | Temperaturas, tempos, lúpulos e fervura da receita |
 | Config Controlador | Avisos sonoros, partida da bomba e água de sparge |
@@ -106,9 +108,36 @@ Serve para esquentar água na mão, experimentar a bomba ou segurar uma temperat
 
 Para sair, aperte Sobe e Desce juntos. O aquecimento e a bomba desligam.
 
-## 5. Montar a receita no controlador
+## 5. Auto-PID, antes da primeira brassagem
 
-A receita automática fica gravada. Se a próxima brassagem for igual, não é preciso digitar de novo. Também dá para carregar uma receita pela página, no capítulo 8.
+O Auto-PID encontra os primeiros valores de P, I e D para a panela deste equipamento. Sem esse passo, o aquecimento da mostura ainda não está calibrado para o volume de água que você usa.
+
+Faça isso uma vez, antes de iniciar uma brassagem. Repita se trocar a panela, a resistência ou o volume habitual de água.
+
+1. Conecte o cabo da resistência, ou os cabos, se houver mais de uma. Coloque cada sensor no poço térmico correspondente.
+2. Encha a panela de mostura até o nível de água das suas brassagens.
+3. Ligue o equipamento e abra o **Modo Manual** (botão **MANU** na tela inicial).
+4. Com **+** e **-**, deixe o setpoint em cerca de **65°C**.
+5. Aperte **Aquec** e **Bomba**. Os dois precisam estar ligados.
+6. Quando a temperatura chegar a cerca de **60°C**, segure o botão **Aquec** por alguns segundos.
+
+O visor pergunta:
+
+```
+Tune PID? Nao  Sim
+```
+
+**Nao** volta ao modo manual. **Sim** entra no Auto-PID. O título da tela passa a ser **PID Auto Tune**.
+
+Nesse instante o aquecimento e a bomba desligam só para a pergunta. Ao confirmar **Sim**, o aquecimento volta sozinho e a bomba continua desligada. Se a circulação deve ficar como numa mostura, aperte **Bomba** uma vez. A linha de baixo mostra **Sair** e **Bomba**. Depois disso, não mexa em mais nada até o processo terminar. O controlador apita e volta ao modo manual, já com os valores gravados.
+
+Se der erro, repita desde o enchimento da panela até concluir.
+
+Com o tempo, vale estudar o que P, I e D fazem num controle de temperatura. O ajuste fino desses números fica no menu **PID -- PWM** e na aba **Configurações** da página.
+
+## 6. Montar a receita no controlador
+
+A receita automática fica gravada. Se a próxima brassagem for igual, não é preciso digitar de novo. Também dá para carregar uma receita pela página, no capítulo 9.
 
 No painel: tela inicial, **MENU**, item **CONFIG AUTOMATICO**.
 
@@ -129,7 +158,7 @@ A ordem é esta:
 
 Nomes que podem aparecer nos descansos: Fitase, Glucanase, Protease, Amilase, Mash Out, Fervura, HopStand, Resfriamento, Whirlpool.
 
-## 6. Conduzir a brassagem automática
+## 7. Conduzir a brassagem automática
 
 Na tela inicial, aperte **AUTO**.
 
@@ -140,7 +169,7 @@ O controlador segue a receita e apita quando precisa de você. A linha de baixo 
 Pode aparecer uma destas perguntas, nesta ordem, conforme os ajustes:
 
 1. **Retomar Processo?** — só se uma brassagem anterior foi interrompida por falta de energia e ficou gravada. **Sim** continua de onde parou. **Nao** começa outra.
-2. **Aguardando Litrero** — só se a opção de iniciar pelo Litrero estiver ligada. O capítulo 7 explica.
+2. **Aguardando Litrero** — só se a opção de iniciar pelo Litrero estiver ligada. O capítulo 8 explica.
 3. **Atrasar Inicio?** — **SIM** deixa marcar um atraso, de 15 em 15 minutos. **Ir** começa na hora. **Sair** desiste. Se o atraso estiver desativado nos parâmetros, essa pergunta não aparece.
 4. **Adicionou Agua?** — confirme só com a água já na panela.
 
@@ -195,7 +224,7 @@ Em seguida pode pedir o resfriamento (**INICIO RESFRI.**) e, se estiver configur
 
 No fim, o visor mostra **Processo Brassagem** e **Finalizado**.
 
-## 7. Iniciar pelo Litrero
+## 8. Iniciar pelo Litrero
 
 O Litrero é o controlador de volume. Com a opção ligada, o Brassero espera o enchimento terminar antes de aquecer.
 
@@ -218,7 +247,7 @@ Quando o Litrero conclui o volume, a brassagem entra na água de início e a bom
 
 Sobe e Desce juntos saem dessa espera e voltam à tela inicial. Se faltar energia durante a espera, o controlador também volta à tela inicial e não retoma sozinho.
 
-## 8. A página
+## 9. A página
 
 Abra o endereço IP que está no visor, ou **http://brassero.local** no celular e no computador que encontrem esse nome. Use Chrome ou Safari.
 
@@ -258,7 +287,7 @@ Em **Config Controlador** ficam o som ao apertar botão, os pulsos para escorvar
 
 Em **Config. Sensor**, cada sensor ganha um número. Depois se escolhe qual sensor manda na temperatura e qual só aparece no visor, em cada fase. A leitura que manda no controle é a de cima, ou a da esquerda.
 
-Os números de **PID -- PWM** seguram a temperatura na mostura. Na fervura o aquecimento fica ligado até ferver e, depois disso, segue a força marcada em **PWM Fervura**. Deixe esses números como vieram, a menos que a Brew Systems oriente uma mudança.
+Os números de **PID -- PWM** seguram a temperatura na mostura. Na fervura o aquecimento fica ligado até ferver e, depois disso, segue a força marcada em **PWM Fervura**. Os primeiros valores saem do Auto-PID, no capítulo 5. O ajuste fino de P, I e D é feito aqui, depois de entender o que cada um faz.
 
 ### Processos
 
@@ -280,16 +309,16 @@ Lista as brassagens gravadas, para consultar o gráfico e os eventos depois.
 
 Nome da rede do controlador, usuário, senha e a Wi-Fi da casa. Também mostra o sinal.
 
-## 9. Cuidados no uso
+## 10. Cuidados no uso
 
 - Leia a linha de baixo do visor. O mesmo botão muda de função a cada tela.
 - Sobe e Desce juntos cancelam a brassagem e desligam aquecimento e bomba.
 - Confirme **Adicionou Agua?** e **Adicionou Malte** só quando a panela estiver pronta.
 - Na pausa, o aquecimento fica desligado até você continuar.
 - Guarde uma cópia das configurações antes de experimentar ajustes.
-- Não altere os números de PID sem orientação.
+- Faça o Auto-PID antes da primeira brassagem, com a panela no nível de água habitual.
 
-## 10. O que este manual ainda não cobre
+## 11. O que este manual ainda não cobre
 
 Ficam para uma parte seguinte, com a sua aprovação:
 
