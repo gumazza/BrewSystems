@@ -44,7 +44,7 @@ Comandar o aquecimento à distância, longe do equipamento, exige alguém por pe
 
 Ao ligar, o visor mostra que está conectando. Em seguida aparece a tela inicial.
 
-### Entrar na rede da casa
+### Entrar na rede do estabelecimento
 
 1. No celular, entre na rede Wi-Fi de nome **brassero**. A senha de fábrica da rede é **brew*brass**.
 2. Abra o navegador em **http://192.168.4.1/**
