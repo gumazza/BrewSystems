@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fermentero PRO-32 - Manual de uso</title>
+  <link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<table class="manual-header" cellpadding="10" cellspacing="0" width="100%">
+<tr>
+<td>
+<p align="center">Brew Systems - Automação Cervejeira</p>
+</td>
+</tr>
+</table>
+
+<p class="baixar-pdf"><a href="Fermentero-Manual-de-uso.pdf">Baixar o manual em PDF</a></p>
+<h1 id="fermentero-pro-32-manual-de-uso">Fermentero PRO-32 - Manual de uso</h1>
+<p>Obrigado por adquirir o <strong>Fermentero PRO-32</strong>. Ele conduz a fermentação com a temperatura sob controle, o processo visível no painel e no celular, e o histórico guardado para repetir o que deu certo.</p>
+<p>A refrigeração e o aquecimento obedecem ao Fermentero. O ajuste do dia a dia fica no encoder. O perfil, o registro, a densidade, a pressão e o envio para a nuvem ficam na página.</p>
+<p class="figura-painel">
+<img class="painel" src="images/painel/fermentero-pro-32.png" alt="Painel do Fermentero PRO-32">
+<em>Painel do Fermentero PRO-32: visor OLED, encoder e símbolo de Wi‑Fi.</em>
+</p>
+
+<h3 id="o-que-o-fermentero-oferece">O que o Fermentero oferece</h3>
+<ul>
+<li><strong>Temperatura estável.</strong> Sensores na cerveja e na câmara ligam a refrigeração ou o aquecimento só quando precisa. A fermentação segue a temperatura pedida, em vez de oscilar com a refrigeração sozinha.</li>
+<li><strong>Comando no painel.</strong> O visor OLED mostra o modo, as temperaturas e o que o controle está fazendo. O encoder troca o modo e a temperatura sem abrir o celular.</li>
+<li><strong>Acompanhamento na rede.</strong> A página, no celular ou no computador, mostra o gráfico, ajusta o processo e guarda as configurações.</li>
+<li><strong>Perfil ao longo dos dias.</strong> A temperatura muda sozinha nas etapas da fermentação: espera, rampa, e avanço por tempo ou por densidade.</li>
+<li><strong>Registro da fermentação.</strong> Temperaturas, densidade e pressão ficam gravadas. Dá para revisar a curva e repetir a receita com a mesma condução.</li>
+<li><strong>Densidade, pressão e spunding.</strong> O densímetro e o transdutor entram no gráfico e nas decisões do perfil e do fechamento do fermentador.</li>
+<li><strong>Nuvem e CraftBeerPi.</strong> As leituras podem ir para o Brewfather e serviços parecidos. O CraftBeerPi pode supervisionar o Fermentero e mandar a temperatura pedida.</li>
+</ul>
+<p>O equipamento chega configurado pela Brew Systems. Este manual ensina o uso. A instalação elétrica está na seção 14.</p>
+<h2 id="indice">Índice</h2>
+<table>
+<thead>
+<tr>
+<th>Seção</th>
+<th>Assunto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-o-equipamento-e-as-duas-formas-de-comandar">1. O equipamento e as duas formas de comandar</a></td>
+<td>Painel e página</td>
+</tr>
+<tr>
+<td><a href="#2-primeira-conexao-wifi">2. Primeira conexão Wi‑Fi</a></td>
+<td>Rede, senha e IP</td>
+</tr>
+<tr>
+<td><a href="#3-o-painel">3. O painel</a></td>
+<td>Visor e encoder</td>
+</tr>
+<tr>
+<td><a href="#4-a-interface-web">4. A Interface Web</a></td>
+<td>Páginas do Fermentero</td>
+</tr>
+<tr>
+<td><a href="#5-modos-de-temperatura">5. Modos de temperatura</a></td>
+<td>Cerveja, refrigeração, perfil e desligado</td>
+</tr>
+<tr>
+<td><a href="#6-perfil-de-fermentacao">6. Perfil de fermentação</a></td>
+<td>Etapas, rampas e condições</td>
+</tr>
+<tr>
+<td><a href="#7-registros-e-graficos">7. Registros e gráficos</a></td>
+<td>Gravar e consultar a fermentação</td>
+</tr>
+<tr>
+<td><a href="#8-envio-de-registros-para-a-nuvem">8. Envio de registros para a nuvem</a></td>
+<td>Brewfather, ThingSpeak e outros</td>
+</tr>
+<tr>
+<td><a href="#9-craftbeerpi">9. CraftBeerPi</a></td>
+<td>Supervisão pelo CBPi</td>
+</tr>
+<tr>
+<td><a href="#10-densidade">10. Densidade</a></td>
+<td>Manual, iSpindel, Tilt e RAPT</td>
+</tr>
+<tr>
+<td><a href="#11-pressao-e-spunding">11. Pressão e spunding</a></td>
+<td>Leitura, calibração e fechamento</td>
+</tr>
+<tr>
+<td><a href="#12-cuidados-no-uso">12. Cuidados no uso</a></td>
+<td>Senha, rede e registro</td>
+</tr>
+<tr>
+<td><a href="#13-atualizar-o-firmware">13. Atualizar o firmware</a></td>
+<td>Backup e nova versão</td>
+</tr>
+<tr>
+<td><a href="#14-instalacao-e-dados-tecnicos">14. Instalação e dados técnicos</a></td>
+<td>Conectores, saídas e alimentação</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-o-equipamento-e-as-duas-formas-de-comandar">1. O equipamento e as duas formas de comandar</h2>
+<p>Dá para acompanhar a fermentação no visor e ajustar modo e temperatura no encoder. Dá também para fazer o mesmo pela página, no celular ou no computador.</p>
+<p>O perfil de fermentação, o registro, a densidade, a pressão, a nuvem e o CraftBeerPi se configuram na página. O painel mostra o resultado e permite o ajuste rápido do dia a dia.</p>
+<p>O visor tem quatro linhas de texto e uma faixa de data e hora embaixo. A primeira linha é amarela. As demais são azuis. Alguns avisos de estado ainda aparecem em inglês, como <code>Wait to Cool</code>, <code>Cooling for</code> e <code>Heating for</code>. A página traduz esses estados.</p>
+<p><img class="oled" src="images/displays-oled/oled-cerveja-constante.png" alt="Tela principal do OLED"></p>
+<p><em>Tela principal: modo, temperaturas e estado.</em></p>
+<h2 id="2-primeira-conexao-wifi">2. Primeira conexão Wi‑Fi</h2>
+<div class="compacta">
+<p>Ao ligar, o visor mostra <code>Iniciando Wi-Fi</code>.</p>
+<p><img class="oled" src="images/displays-oled/oled-iniciando-wifi.png" alt="OLED iniciando Wi-Fi"></p>
+<p><em>Partida: o Fermentero inicia o Wi‑Fi.</em></p>
+<p>O Fermentero usa Wi‑Fi <strong>2,4 GHz</strong>. Rede só em 5 GHz o controlador não usa.</p>
+<p>De fábrica:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nome da rede própria</td>
+<td><strong>Fermentero</strong></td>
+</tr>
+<tr>
+<td>Senha da rede própria</td>
+<td><strong>brew*ferm</strong></td>
+</tr>
+<tr>
+<td>Página na rede própria</td>
+<td><strong>http://192.168.4.1/</strong></td>
+</tr>
+<tr>
+<td>Usuário da página</td>
+<td><strong>Fermentero</strong></td>
+</tr>
+<tr>
+<td>Senha da página</td>
+<td><strong>brew*ferm</strong></td>
+</tr>
+<tr>
+<td>Nome na rede da casa</td>
+<td><strong>Fermentero.local</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="entrar-na-rede-do-estabelecimento">Entrar na rede do estabelecimento</h3>
+<ol>
+<li>No celular, entre na rede Wi‑Fi <strong>Fermentero</strong>. A senha é <strong>brew*ferm</strong>.</li>
+<li>Abra o navegador em <strong>http://192.168.4.1/</strong></li>
+<li>Se a página pedir usuário e senha, use <strong>Fermentero</strong> e <strong>brew*ferm</strong>.</li>
+<li>Abra <strong>rede</strong>, toque no nome da rede e escolha a Wi‑Fi da casa. Informe a senha.</li>
+<li>Confirme. O Fermentero reinicia e entra na rede da casa.</li>
+</ol>
+<p>Se a lista não mostrar a rede da casa, escreva o nome e a senha mesmo assim.</p>
+<p><img class="web" src="images/web/03-rede.png" alt="Página rede do Fermentero"></p>
+<p><em>Página <strong>rede</strong>. O nome da rede e o IP da figura são só ilustração.</em></p>
+<p><img class="web" src="images/web/04-rede-wifi.png" alt="Escolha da rede Wi-Fi"></p>
+<p><em>Toque no nome da rede para escolher a Wi‑Fi da casa.</em></p>
+<p>Depois disso, o celular volta para a Wi‑Fi da casa. Abra <strong>http://Fermentero.local</strong> ou o IP que aparece na tela adicional do visor.</p>
+<p><img class="oled" src="images/displays-oled/oled-ip.png" alt="OLED com o endereço IP"></p>
+<p><em>Tela adicional com o IP. O número do exemplo é só ilustração.</em></p>
+<p>Gire o encoder para passar da tela principal para a tela adicional. A opção <strong>LCD Display</strong>, na página <strong>rede</strong>, escolhe se o visor fica na tela principal, na adicional, ou alterna entre as duas (<strong>Rotate</strong>).</p>
+<p>Troque a senha de fábrica na página <strong>rede</strong> no primeiro uso. A senha nova precisa ter pelo menos 8 caracteres. Guarde a senha nova.</p>
+<p><strong>Sempre solicitar senha</strong> faz a página pedir login. Ligue essa opção se outras pessoas usam a mesma Wi‑Fi.</p>
+</div>
+<h2 id="3-o-painel">3. O painel</h2>
+<p>Na tela principal:</p>
+<table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>O que mostra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, amarela</td>
+<td><code>Modo</code> e o modo atual</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Cerveja</code>: temperatura lida e temperatura pedida</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Refrig.</code>: temperatura da câmara e temperatura pedida. De tempos em tempos, essa linha mostra <code>Room</code>, a temperatura ambiente</td>
+</tr>
+<tr>
+<td>4</td>
+<td>O que o controle está fazendo, e o tempo</td>
+</tr>
+<tr>
+<td>Faixa de baixo</td>
+<td>Data e hora</td>
+</tr>
+</tbody>
+</table>
+<p><img class="oled" src="images/displays-oled/oled-ambiente.png" alt="OLED mostrando temperatura ambiente"></p>
+<p><em>A terceira linha alterna entre a refrigeração e o ambiente.</em></p>
+<h3 id="encoder">Encoder</h3>
+<ul>
+<li><strong>Girar</strong>, fora do ajuste, troca a tela principal e a tela adicional.</li>
+<li><strong>Pressionar</strong> entra no ajuste. O item em edição pisca.</li>
+<li>Com o modo piscando, gire para escolher o modo e pressione para confirmar.</li>
+<li>Em seguida pisca a temperatura pedida. Gire para mudar e pressione para gravar.</li>
+<li>Se ninguém mexer por cerca de 10 segundos, o ajuste é abandonado e o valor anterior permanece.</li>
+</ul>
+<div class="figuras-oled">
+<figure>
+<img class="oled" src="images/displays-oled/oled-ajuste-modo.png" alt="OLED no ajuste de modo">
+<figcaption>Ajuste do modo. O valor em edição pisca.</figcaption>
+</figure>
+<figure>
+<img class="oled" src="images/displays-oled/oled-ajuste-cerveja.png" alt="OLED no ajuste da cerveja">
+<figcaption>Ajuste da temperatura da cerveja.</figcaption>
+</figure>
+<figure>
+<img class="oled" src="images/displays-oled/oled-ajuste-refrig.png" alt="OLED no ajuste da refrigeração">
+<figcaption>Ajuste da temperatura da câmara.</figcaption>
+</figure>
+</div>
+
+<h2 id="4-a-interface-web">4. A Interface Web</h2>
+<p>Abra a página pelo IP ou por <strong>http://Fermentero.local</strong>. O menu, no canto, leva às páginas:</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>gráfico</strong></td>
+<td>Temperaturas, densidade, pressão e estado ao longo do tempo</td>
+</tr>
+<tr>
+<td><strong>modos de fermentação</strong></td>
+<td>Escolher o modo, a temperatura e montar o perfil</td>
+</tr>
+<tr>
+<td><strong>registros</strong></td>
+<td>Gravar a fermentação, enviar para a nuvem e configurar o CraftBeerPi</td>
+</tr>
+<tr>
+<td><strong>dispositivos</strong></td>
+<td>Conferir sensores e saídas. O equipamento já vem configurado</td>
+</tr>
+<tr>
+<td><strong>rede</strong></td>
+<td>Wi‑Fi, nome, senha, visor e cópia das configurações</td>
+</tr>
+<tr>
+<td><strong>densidade</strong></td>
+<td>Densímetro, calibração e filtro da leitura</td>
+</tr>
+<tr>
+<td><strong>Pressão</strong></td>
+<td>Transdutor, calibração e controle de pressão</td>
+</tr>
+</tbody>
+</table>
+<p>Na página <strong>gráfico</strong> aparecem a temperatura da cerveja, a da refrigeração, o estado e, quando houver, densidade e pressão. Toque no número ao lado de <strong>SG:</strong> ou <strong>OG:</strong> para lançar uma densidade medida com densímetro.</p>
+<p><img class="web" src="images/web/01-grafico.png" alt="Página gráfico do Fermentero"></p>
+<p><em>Página <strong>gráfico</strong>: estado, temperaturas, densidade, pressão e a curva das últimas horas.</em></p>
+<p>Na página <strong>rede</strong> também ficam <strong>Desligar LCD</strong>, o modo de rede e <strong>Setting Backup/Restore</strong>, a cópia e a restauração das configurações. Mudança de nome, usuário, senha ou rede reinicia o controlador.</p>
+<p>A página <strong>dispositivos</strong> lista o que está instalado. Não apague a EEPROM nem troque a função de um sensor ou de uma saída sem orientação da Brew Systems. Uma troca errada desliga o controle da refrigeração ou do aquecimento.</p>
+<p><img class="web" src="images/web/12-dispositivos.png" alt="Página dispositivos do Fermentero"></p>
+<p><em>Página <strong>dispositivos</strong>, só para conferir o que está instalado. Os pinos da figura são exemplo. Não altere sem orientação.</em></p>
+<h2 id="5-modos-de-temperatura">5. Modos de temperatura</h2>
+<div class="compacta">
+<p>Há quatro modos. O visor e a página <strong>modos de fermentação</strong> mostram o mesmo controle.</p>
+<h3 id="sensor-da-cerveja">Sensor da Cerveja</h3>
+<p>No visor: <code>Cerv. Const.</code> Na página: <strong>Sensor da Cerveja</strong>.</p>
+<p>O Fermentero lê o sensor da cerveja e liga a refrigeração ou o aquecimento para manter a temperatura pedida. É o modo do dia a dia, quando a fermentação fica numa temperatura só.</p>
+<h3 id="sensor-da-refrigeracao">Sensor da Refrigeração</h3>
+<p>No visor: <code>Refrig. Const.</code> Na página: <strong>Sensor da Refrigeração</strong>.</p>
+<p>O controle passa a olhar o sensor da câmara. Serve para segurar a refrigeração numa temperatura, sem usar o sensor da cerveja como referência.</p>
+<h3 id="perfil-de-fermentacao">Perfil de Fermentação</h3>
+<p>No visor: <code>Perfil Ferm.</code> Na página: <strong>Perfil de Fermentação</strong>.</p>
+<p>A temperatura pedida deixa de ser um número fixo. Ela segue as etapas montadas na página. O encoder escolhe esse modo, mas não monta o perfil.</p>
+<h3 id="desligado">Desligado</h3>
+<p>No visor: <code>Desligado</code>. Na página: <strong>Desligado</strong>.</p>
+<p>O Fermentero continua lendo os sensores e mostrando a página. Refrigeração e aquecimento ficam desligados.</p>
+<p><img class="web" src="images/web/05-modos-cerveja.png" alt="Página modos de fermentação no sensor da cerveja"></p>
+<p><em>Página <strong>modos de fermentação</strong>, no modo <strong>Sensor da Cerveja</strong>. O spunding fica na mesma página.</em></p>
+<div class="figuras-oled quatro">
+<figure>
+<img class="oled" src="images/displays-oled/oled-cerveja-constante.png" alt="Modo cerveja constante">
+<figcaption>Cerveja constante. A segunda linha mostra a temperatura lida e a pedida.</figcaption>
+</figure>
+<figure>
+<img class="oled" src="images/displays-oled/oled-refrig-constante.png" alt="Modo refrigeração constante">
+<figcaption>Refrigeração constante, com a câmara resfriando.</figcaption>
+</figure>
+<figure>
+<img class="oled" src="images/displays-oled/oled-perfil.png" alt="Modo perfil de fermentação">
+<figcaption>Perfil em andamento. <code>Wait to Cool</code> quer dizer que o controle espera para voltar a resfriar.</figcaption>
+</figure>
+<figure>
+<img class="oled" src="images/displays-oled/oled-desligado.png" alt="Controle desligado">
+<figcaption>Controle de temperatura desligado.</figcaption>
+</figure>
+</div>
+<h3 id="o-que-a-ultima-linha-diz">O que a última linha diz</h3>
+<table>
+<thead>
+<tr>
+<th>No visor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Aguardando</code></td>
+<td>A temperatura está na faixa. Nada está ligado</td>
+</tr>
+<tr>
+<td><code>Wait to Cool</code></td>
+<td>Vai resfriar, mas ainda espera o tempo mínimo</td>
+</tr>
+<tr>
+<td><code>Wait to Heat</code></td>
+<td>Vai aquecer, mas ainda espera o tempo mínimo</td>
+</tr>
+<tr>
+<td><code>Cooling for</code></td>
+<td>Está resfriando</td>
+</tr>
+<tr>
+<td><code>Heating for</code></td>
+<td>Está aquecendo</td>
+</tr>
+<tr>
+<td><code>Temp. control OFF</code></td>
+<td>O controle está desligado</td>
+</tr>
+</tbody>
+</table>
+<p><img class="oled" src="images/displays-oled/oled-aquecendo.png" alt="OLED aquecendo"></p>
+<p><em>Aquecimento em andamento.</em></p>
+</div>
+<h2 id="6-perfil-de-fermentacao">6. Perfil de fermentação</h2>
+<div class="compacta">
+<p>O perfil é uma sequência de temperaturas ao longo da fermentação. Ele se monta na página <strong>modos de fermentação</strong>, não no encoder.</p>
+<p>Há dois tipos de etapa:</p>
+<ul>
+<li><strong>Espera.</strong> A temperatura fica no valor pedido até a condição da etapa se cumprir.</li>
+<li><strong>Rampa.</strong> A temperatura caminha aos poucos até a etapa seguinte. A rampa entra sozinha entre duas esperas. Nela se informa só o tempo, em dias.</li>
+</ul>
+<p>Na espera, o tempo em dias sempre entra. Ele desenha o gráfico e ajuda a estimar a etapa. Além do tempo, a etapa pode terminar por densidade:</p>
+<table>
+<thead>
+<tr>
+<th>Função na página</th>
+<th>A etapa termina quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tempo</strong></td>
+<td>Passa o número de dias</td>
+</tr>
+<tr>
+<td><strong>Tempo E SG</strong></td>
+<td>Passa o tempo e a densidade chega ao valor</td>
+</tr>
+<tr>
+<td><strong>Tempo OU SG</strong></td>
+<td>Passa o tempo, ou a densidade chega ao valor</td>
+</tr>
+<tr>
+<td><strong>Tempo E Estável</strong></td>
+<td>Passa o tempo e a densidade fica estável</td>
+</tr>
+<tr>
+<td><strong>Tempo OU Dens. Estável</strong></td>
+<td>Passa o tempo, ou a densidade fica estável</td>
+</tr>
+<tr>
+<td><strong>SG E Estável</strong></td>
+<td>A densidade chega ao valor e fica estável</td>
+</tr>
+<tr>
+<td><strong>SG OU Estável</strong></td>
+<td>A densidade chega ao valor, ou fica estável</td>
+</tr>
+<tr>
+<td><strong>Todos</strong></td>
+<td>Tempo, densidade e estabilidade, os três</td>
+</tr>
+<tr>
+<td><strong>Outro</strong></td>
+<td>Qualquer um dos três</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SG</strong> é a densidade. Pode ser o valor, como <code>1.012</code>, ou a atenuação em porcentagem, como <code>70%</code>. Para usar porcentagem, informe antes a densidade original, a <strong>OG</strong>.</p>
+<p><strong>Estável</strong> é o tempo, em horas, em que a densidade quase não muda. O máximo é 72 horas. Também dá para escrever <code>4@48</code>: a etapa avança quando a densidade muda 4 pontos ou menos em 48 horas. O limite do que conta como estável fica na página <strong>densidade</strong>, em <strong>Limite da Densidade Estabilizada</strong>.</p>
+<p>Não use só a estabilidade. No começo a fermentação ainda não arrancou, e a densidade fica parada por muitas horas. Combine estabilidade com tempo ou com um valor de densidade.</p>
+<p>O perfil usa a densidade já filtrada. Se a etapa depende de densidade, ligue o registro local antes de aplicar o perfil.</p>
+<h3 id="montar-guardar-e-aplicar">Montar, guardar e aplicar</h3>
+<ol>
+<li>Abra <strong>modos de fermentação</strong>.</li>
+<li>Escolha <strong>Perfil de Fermentação</strong>.</li>
+<li>Informe a data e a hora de início, ou <strong>Agora</strong>.</li>
+<li>Em cada etapa, informe a temperatura, o tempo e a função. <strong>Adic.</strong> inclui outra etapa. <strong>Rampa</strong> inclui a passagem gradual.</li>
+<li><strong>Salvar</strong> grava o perfil no controlador. <strong>Salvar como</strong> guarda uma cópia com nome, sem espaço e sem caractere especial.</li>
+<li><strong>Aplicar</strong> coloca o perfil em uso.</li>
+</ol>
+<p>O botão ao lado de <strong>Salvar como</strong> abre a lista dos perfis guardados. Depois de carregar um perfil da lista, salve de novo antes de aplicar.</p>
+<p>Ao aplicar, a página pede a OG. <strong>Definir OG e Continuar</strong> grava esse valor. <strong>Ignorar</strong> segue sem ele. Sem OG, não use condição em porcentagem.</p>
+<p><img class="web" src="images/web/06-perfil.png" alt="Perfil de fermentação na página"></p>
+<p><em>Perfil na página <strong>modos de fermentação</strong>: etapas, curva e botões de salvar e aplicar.</em></p>
+<p>Para acompanhar, deixe o modo em <strong>Perfil de Fermentação</strong>. O visor mostra <code>Perfil Ferm.</code> e a temperatura pedida da etapa atual. O gráfico mostra a curva.</p>
+</div>
+<h2 id="7-registros-e-graficos">7. Registros e gráficos</h2>
+<p>O gráfico da página inicial mostra as últimas horas, mesmo sem registro gravado. Para guardar a fermentação inteira, inicie um registro.</p>
+<ol>
+<li>Abra <strong>registros</strong>.</li>
+<li>Em <strong>Registro Local</strong>, escreva o nome. Não use espaço nem caractere especial.</li>
+<li>Toque em <strong>Iniciar registro</strong>.</li>
+<li>No fim, toque em <strong>Parar registro</strong>.</li>
+</ol>
+<p>O Fermentero grava a temperatura a cada minuto. Cabem até 10 registros. Eles não se apagam sozinhos. Se a lista estiver cheia, apague um registro antigo.</p>
+<p><strong>Download</strong> baixa o arquivo. <strong>Apagar</strong> remove. O arquivo abre no computador com o visualizador de registros, numa página salva no computador.</p>
+<p><img class="web" src="images/web/07-registros.png" alt="Página registros do Fermentero"></p>
+<p><em>Página <strong>registros</strong>: registro local em andamento e arquivos salvos.</em></p>
+<p>Sem registro iniciado, a densidade lançada à mão some depois de algumas horas. Perfil que depende de densidade precisa do registro ligado.</p>
+<p><strong>Write on Buffer Full</strong> grava só quando a memória intermediária enche. No ESP32 isso poupa a memória. Se faltar energia antes dessa gravação, o trecho ainda não salvo se perde.</p>
+<h2 id="8-envio-de-registros-para-a-nuvem">8. Envio de registros para a nuvem</h2>
+<p>O envio para a nuvem fica em <strong>registros</strong>, no bloco <strong>Registro Remoto</strong>. Ele manda as leituras para um serviço na internet. O controle da fermentação continua no Fermentero.</p>
+<ol>
+<li>Marque <strong>Habilitar</strong>.</li>
+<li>Em <strong>Método</strong>, escolha o serviço.</li>
+<li>Preencha os dados que o serviço pede.</li>
+<li>Informe o <strong>Intervalo de registro</strong>, em segundos.</li>
+<li>Toque em <strong>Atualizar</strong>.</li>
+</ol>
+<p>Serviços já preparados na página:</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>O que informar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brewfather</strong></td>
+<td>O <strong>ID</strong> que o Brewfather mostra na configuração do BrewPiLess, e o nome do equipamento</td>
+</tr>
+<tr>
+<td><strong>ThingSpeak</strong></td>
+<td>A chave de escrita, <strong>Write API Key</strong></td>
+</tr>
+<tr>
+<td><strong>Brewer's Friend</strong></td>
+<td>A chave e o nome da cerveja</td>
+</tr>
+<tr>
+<td><strong>Ubidots</strong></td>
+<td>Conta, token e nome do equipamento</td>
+</tr>
+<tr>
+<td><strong>Generic HTTP</strong></td>
+<td>O endereço e o formato pedidos pelo seu serviço</td>
+</tr>
+</tbody>
+</table>
+<p><img class="web" src="images/web/08-nuvem.png" alt="Registro remoto na página registros"></p>
+<p><em>Bloco <strong>Registro Remoto</strong>. O ID da figura é só ilustração.</em></p>
+<p>No Brewfather, o intervalo mínimo é 900 segundos. Valor menor é elevado para 900.</p>
+<p>O Fermentero envia por HTTP. Serviço que exige HTTPS não recebe esse envio.</p>
+<p>A nuvem é opcional. Sem ela, o gráfico e o registro local continuam funcionando na rede da casa.</p>
+<h2 id="9-craftbeerpi">9. CraftBeerPi</h2>
+<p>O CraftBeerPi, no Raspberry, pode supervisionar o Fermentero. O perfil, as etapas e o registro oficial ficam no CraftBeerPi. O Fermentero continua lendo os sensores e ligando a refrigeração e o aquecimento. O CraftBeerPi manda só os valores pedidos: temperatura, e pressão ou umidade quando o passo tiver esses valores.</p>
+<p>Na página <strong>registros</strong> do Fermentero, o bloco <strong>Integração CraftBeerPi (BPL)</strong> liga essa conversa na rede local. Não precisa de internet.</p>
+<ol>
+<li>Deixe o Raspberry e o Fermentero na mesma rede, com o broker MQTT acessível aos dois.</li>
+<li>Marque <strong>Integração CBPi ativa</strong>.</li>
+<li>Informe o <strong>ID do equipamento</strong>. De fábrica: <strong>Fermentero</strong>. Tem de ser o mesmo nome cadastrado no CraftBeerPi.</li>
+<li>Informe o IP do broker MQTT e a porta. De fábrica, a porta é 1883.</li>
+<li>Deixe o prefixo <strong>cbpi/bpl</strong>, salvo se o cadastro do CraftBeerPi usar outro.</li>
+<li>Toque em <strong>Salvar integração CBPi</strong>.</li>
+</ol>
+<p><img class="web" src="images/web/09-cbpi.png" alt="Integração CraftBeerPi na página registros"></p>
+<p><em>Bloco <strong>Integração CraftBeerPi</strong> na página <strong>registros</strong>. A integração começa desligada.</em></p>
+<p>Quando o CraftBeerPi assume, o visor mostra <code>Controle CBPi</code> e a página indica <strong>Ativa (Controle CBPi)</strong>. O Fermentero passa a obedecer a temperatura pedida pelo CraftBeerPi. Para voltar ao controle local, o CraftBeerPi encerra a supervisão, e o visor volta a mostrar o modo local.</p>
+<p><img class="oled" src="images/displays-oled/oled-controle-cbpi.png" alt="OLED em Controle CBPi"></p>
+<p><em>Visor sob supervisão do CraftBeerPi.</em></p>
+<p>Não ligue ao mesmo tempo o <strong>MQTT Controle Remoto</strong> e a integração CraftBeerPi. Os dois mandariam temperatura pedida e um atrapalharia o outro.</p>
+<p>No CraftBeerPi, o cadastro do equipamento, os sensores <strong>BPL</strong> e a lógica <strong>BPL Supervisor (MAZZA)</strong> usam o mesmo ID. A página de equipamentos do plugin fica no Raspberry, não no Fermentero.</p>
+<h2 id="10-densidade">10. Densidade</h2>
+<p>A densidade aparece no gráfico e pode mandar no perfil e no spunding. A página <strong>densidade</strong> escolhe de onde vem a leitura.</p>
+<h3 id="lancamento-manual">Lançamento manual</h3>
+<p>No gráfico, toque no número ao lado de <strong>SG:</strong> e informe a densidade medida e a temperatura da amostra. Para a OG, toque no número ao lado de <strong>OG:</strong>.</p>
+<p>A OG serve para calcular atenuação e álcool. Lançar a OG não cria, sozinho, um ponto de SG. Se o registro começou na inoculação, lance a OG e lance também a SG.</p>
+<p>Sem registro local, esses lançamentos somem depois de algumas horas.</p>
+<h3 id="ispindel">iSpindel</h3>
+<ol>
+<li>Na página <strong>densidade</strong>, escolha o iSpindel.</li>
+<li>No iSpindel, use envio HTTP genérico. O endereço é o IP do Fermentero, ou <code>192.168.4.1</code> se o iSpindel entrar na rede própria do Fermentero. O caminho é <code>/gravity</code>.</li>
+<li>Se o Fermentero for calcular a densidade pelo ângulo, ligue <strong>Calculado pelo BrewPiLess</strong> e informe os pontos de calibração: ângulo e densidade medida com densímetro.</li>
+<li><strong>compensação de gravidade</strong> soma ou subtrai um ajuste fino, quando o cálculo pelo ângulo está desligado.</li>
+</ol>
+<p><img class="web" src="images/web/10-densidade.png" alt="Página densidade com iSpindel"></p>
+<p><em>Página <strong>densidade</strong>, com o iSpindel selecionado.</em></p>
+<p>Para o iSpindel alcançar o Fermentero, a página <strong>rede</strong> pode ficar em <strong>Station + AP</strong>. Assim a rede própria continua no ar perto do fermentador.</p>
+<div class="figuras-oled">
+<figure>
+<img class="oled" src="images/displays-oled/oled-ispindel.png" alt="OLED com dados do densímetro">
+<figcaption>Tela do densímetro, com o iSpindel ativo.</figcaption>
+</figure>
+<figure>
+<img class="oled" src="images/displays-oled/oled-densidade-pressao.png" alt="OLED com densidade e pressão">
+<figcaption>Tela adicional com densidade, pressão e IP.</figcaption>
+</figure>
+</div>
+
+<h3 id="tilt-e-rapt-pill">Tilt e RAPT Pill</h3>
+<p>Na página <strong>densidade</strong>, escolha <strong>Tilt</strong> ou <strong>RAPT Pill</strong>. O Fermentero com ESP32 recebe o sinal Bluetooth, desde que o densímetro esteja perto. Tilt e iSpindel não ficam ativos ao mesmo tempo.</p>
+<p>A temperatura do Tilt não deve comandar a fermentação. O sensor da cerveja continua sendo a referência do controle.</p>
+<h2 id="11-pressao-e-spunding">11. Pressão e spunding</h2>
+<p>A página <strong>Pressão</strong> liga o transdutor e mostra a leitura em PSI. O visor adicional também mostra <code>Pressure</code>, quando a pressão está ativa.</p>
+<p><img class="web" src="images/web/11-pressao.png" alt="Página pressão do Fermentero"></p>
+<p><em>Página <strong>Pressão</strong>: transdutor, calibração e controle de pressão.</em></p>
+<p><img class="oled" src="images/displays-oled/oled-pressao.png" alt="OLED com a pressão"></p>
+<p><em>Tela adicional com a pressão e o IP.</em></p>
+<h3 id="calibrar">Calibrar</h3>
+<p>A calibração corrige a leitura do transdutor. Faça com o fermentador despressurizado no primeiro passo.</p>
+<ol>
+<li>Abra <strong>Pressão</strong> e marque <strong>Ativar Transdutor de Pressão</strong>.</li>
+<li>Sem pressão, em 0 psi, toque em <strong>Calibrando passo 1</strong>.</li>
+<li>Aplique uma pressão conhecida, de preferência perto do máximo de uso. Escreva esse valor em psi e toque em <strong>Calibrando passo 2</strong>.</li>
+<li>Salve.</li>
+</ol>
+<p>Depois disso, confira a leitura com um manômetro.</p>
+<h3 id="spunding">Spunding</h3>
+<p>O spunding fecha o fermentador para a pressão subir com o gás da própria fermentação. O controle aparece na página <strong>modos de fermentação</strong> quando a válvula de CO₂ está configurada. O equipamento já sai com essa função preparada pela Brew Systems.</p>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aberta Manual</strong></td>
+<td>A válvula fica aberta</td>
+</tr>
+<tr>
+<td><strong>Fechada Manual</strong></td>
+<td>A válvula fica fechada</td>
+</tr>
+<tr>
+<td><strong>Fechar depois de</strong></td>
+<td>Fecha quando passa o tempo informado</td>
+</tr>
+<tr>
+<td><strong>Fechar quando a densidade for menor que</strong></td>
+<td>Fecha quando a densidade chega ao valor</td>
+</tr>
+</tbody>
+</table>
+<p>Com <strong>Controle de Pressão</strong> ligado, o Fermentero alivia a válvula se a pressão passar do valor pedido. A pressão pedida fica nessa mesma página.</p>
+<p>Não deixe o fermentador fechado sem um caminho seguro de alívio. Acompanhe a pressão no começo do spunding.</p>
+<h2 id="12-cuidados-no-uso">12. Cuidados no uso</h2>
+<ul>
+<li>Use Wi‑Fi 2,4 GHz.</li>
+<li>Troque a senha de fábrica e guarde a senha nova.</li>
+<li>Ligue <strong>Sempre solicitar senha</strong> se outras pessoas usam a mesma rede.</li>
+<li>Inicie o registro local antes de um perfil que depende de densidade.</li>
+<li>O perfil precisa da hora certa. Com internet, o Fermentero acerta a hora sozinho. Sem internet, use o acerto de hora na página quando ela pedir.</li>
+<li>Se faltar energia, o perfil continua, mas a hora pode atrasar o tempo em que o equipamento ficou desligado. Confira a data e a hora ao religar.</li>
+<li>Girar o encoder troca a tela. Pressionar entra no ajuste. O valor em edição pisca.</li>
+<li>Não troque sensores e saídas na página <strong>dispositivos</strong> sem orientação.</li>
+<li>Guarde uma cópia das configurações em <strong>rede</strong>, antes de mudar Wi‑Fi, senha ou densímetro.</li>
+</ul>
+<h2 id="13-atualizar-o-firmware">13. Atualizar o firmware</h2>
+<p>Quando a Brew Systems enviar uma versão nova:</p>
+<ol>
+<li>Na página <strong>rede</strong>, use <strong>Setting Backup/Restore</strong> e guarde o arquivo da cópia.</li>
+<li>Abra <strong>http://Fermentero.local:8008/systemupdate</strong>, ou o IP do Fermentero com a porta <strong>8008</strong>.</li>
+<li>Entre com o usuário e a senha do equipamento.</li>
+<li>Envie o arquivo <code>.bin</code> indicado para o Fermentero PRO-32 e espere reiniciar.</li>
+<li>Confira o modo, a temperatura pedida e a conexão Wi‑Fi.</li>
+</ol>
+<p><img class="web" src="images/web/03-rede.png" alt="Página rede com o botão de backup"></p>
+<p><em>Na página <strong>rede</strong>, <strong>Backup/Restore</strong> guarda e restaura as configurações.</em></p>
+<p>Não desligue o equipamento durante a gravação. Se a página de atualização não abrir, fale com a Brew Systems antes de tentar outro arquivo.</p>
+<h2 id="14-instalacao-e-dados-tecnicos">14. Instalação e dados técnicos</h2>
+<p>Os sensores entram pelos conectores Mike. As saídas e a alimentação saem pelos prensa-cabos de baixo. A figura da página seguinte mostra essas ligações.</p>
+<h3 id="conectores-mike">Conectores Mike</h3>
+<p>Olhe a face de cada conector, com a chaveta para cima.</p>
+<ul>
+<li><strong>Sensor de pressão</strong>, no lado esquerdo: <strong>GND</strong> no pino de cima à esquerda, <strong>5 V</strong> no pino de cima à direita e <strong>DATA</strong> no pino de baixo.</li>
+<li><strong>Sensores de temperatura DS18B20</strong>, no lado direito: <strong>GND</strong> no pino de cima à esquerda, <strong>3,3 V</strong> no pino de cima à direita e <strong>DATA</strong> no pino de baixo.</li>
+</ul>
+<h3 id="saidas-e-alimentacao">Saídas e alimentação</h3>
+<ul>
+<li><strong>Saída da válvula de spunding:</strong> 127/220 V, no prensa-cabo da esquerda.</li>
+<li><strong>Fase da refrigeração:</strong> fio azul.</li>
+<li><strong>Neutro ou fase:</strong> fio amarelo com listra verde. É o fio comum das duas saídas.</li>
+<li><strong>Fase do aquecimento:</strong> fio marrom.</li>
+<li><strong>Alimentação:</strong> 127/220 V, no prensa-cabo da direita.</li>
+</ul>
+<p>As saídas usam a mesma tensão da alimentação. Não altere a ligação interna.</p>
+<p class="figura-instalacao">
+<img class="instalacao" src="images/instalacao/instalacao-eletrica.png" alt="Instalação elétrica do Fermentero PRO-32, com os conectores Mike e as saídas">
+<em>Instalação elétrica: conector Mike do sensor de pressão à esquerda, conector Mike dos sensores DS18B20 à direita, saídas e alimentação embaixo.</em>
+</p>
+</body>
+</html>

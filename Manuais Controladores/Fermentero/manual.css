@@ -1,0 +1,365 @@
+/* Manual Fermentero — paleta Brew Systems
+   Mesmo padrão visual do manual do Brassero.
+   Fundo branco e texto do corpo preto, para leitura e impressão. */
+
+:root {
+  --bs-bg: #1a1a2e;
+  --bs-panel: #16213e;
+  --bs-input: #0f3460;
+  --bs-border: #2a3f5f;
+  --bs-gold: #e8a838;
+  --bs-text: #eaeaea;
+  --bs-muted: #8899aa;
+  --bs-green: #4caf50;
+  --manual-bg: #ffffff;
+  --manual-text: #000000;
+  --manual-th-bg: #e8eef6;
+}
+
+html, body {
+  background: var(--manual-bg);
+  color: var(--manual-text);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 3rem;
+}
+
+.manual-header {
+  background: var(--bs-panel);
+  color: var(--bs-gold);
+  border-bottom: 4px solid var(--bs-gold);
+  padding: 1.05rem 1rem;
+  margin: 0 0 1.25rem 0;
+  text-align: center;
+}
+
+.manual-header p {
+  margin: 0;
+  color: var(--bs-gold);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--bs-input);
+  background: transparent;
+}
+
+h1 {
+  color: var(--bs-panel);
+  border-bottom: 3px solid var(--bs-gold);
+  padding-bottom: 0.3rem;
+}
+
+h2 {
+  color: var(--bs-gold);
+  background: var(--bs-bg);
+  border-bottom: 0;
+  padding: 0.5rem 0.75rem;
+  margin-top: 1.5rem;
+}
+
+h3, h4 {
+  color: var(--bs-input);
+}
+
+p, li, td, dd, blockquote {
+  color: var(--manual-text);
+}
+
+a {
+  color: var(--bs-input);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.75rem 0 1.1rem 0;
+  background: var(--manual-bg);
+}
+
+th, td {
+  border: 1px solid var(--bs-border);
+  padding: 0.4rem 0.6rem;
+  vertical-align: top;
+}
+
+th {
+  background: var(--manual-th-bg);
+  color: var(--bs-input);
+  font-weight: 700;
+}
+
+td {
+  background: var(--manual-bg);
+  color: var(--manual-text);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+img.oled {
+  width: 205px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: #000;
+}
+
+img.painel {
+  display: block;
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  margin: 0.4rem auto 0.35rem;
+}
+
+.figura-painel {
+  text-align: center;
+  margin: 0.4rem 0 1rem;
+}
+
+img.instalacao {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0.4rem auto 0.35rem;
+}
+
+img.web {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0.55rem auto 0.2rem;
+  border: 1px solid #cfd6e0;
+}
+
+.figura-instalacao {
+  text-align: center;
+  margin: 0.4rem 0 1rem;
+}
+
+.figuras-oled {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.1rem;
+  align-items: flex-start;
+  margin: 0.5rem 0 0.9rem;
+}
+
+.figuras-oled figure {
+  margin: 0;
+  flex: 1 1 180px;
+  max-width: 240px;
+}
+
+.figuras-oled figcaption {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+}
+
+.figuras-oled.quatro figure {
+  flex: 1 1 140px;
+  max-width: 168px;
+}
+
+figcaption, .legenda {
+  margin: 0.25rem 0 1rem;
+  font-style: italic;
+}
+
+code, pre {
+  color: var(--manual-text);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--bs-border);
+}
+
+.note {
+  background: #f4f7fb;
+  border-left: 4px solid var(--bs-gold);
+  padding: 0.6rem 0.9rem;
+  margin: 1rem 0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm 12mm;
+    @bottom-center {
+      content: counter(page);
+      font-size: 10pt;
+      color: #000000;
+    }
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html, body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  body {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    line-height: 1.38;
+  }
+
+  p, ul, ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  h3 {
+    margin-top: 0.7rem;
+    margin-bottom: 0.3rem;
+  }
+
+  th, td {
+    padding: 0.22rem 0.4rem;
+  }
+
+  table {
+    margin: 0.4rem 0 0.6rem;
+  }
+
+  h2 {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
+  }
+
+  h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  img, table, pre, blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 230mm;
+    height: auto;
+  }
+
+  img.oled {
+    width: 205px;
+    max-width: 205px;
+    max-height: none;
+  }
+
+  img.painel {
+    width: 230px;
+    max-width: 230px;
+    max-height: none;
+  }
+
+  img.instalacao {
+    width: 100%;
+    max-width: 100%;
+    max-height: 240mm;
+  }
+
+  img.web {
+    width: auto;
+    max-width: 100%;
+    max-height: 148mm;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .figura-instalacao {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
+  }
+
+  .figuras-oled img.oled {
+    width: 168px;
+    max-width: 168px;
+  }
+
+  .figuras-oled.quatro img.oled {
+    width: 148px;
+    max-width: 148px;
+  }
+
+  .figuras-oled.quatro figcaption {
+    font-size: 8.5pt;
+    line-height: 1.25;
+  }
+
+  /* Só a seção que deixava duas linhas sozinhas na página seguinte. */
+  .compacta {
+    line-height: 1.28;
+  }
+
+  .compacta p, .compacta ul, .compacta ol {
+    margin-top: 0.22rem;
+    margin-bottom: 0.22rem;
+  }
+
+  .compacta li {
+    margin-top: 0.06rem;
+    margin-bottom: 0.06rem;
+  }
+
+  .compacta h3 {
+    margin-top: 0.45rem;
+    margin-bottom: 0.18rem;
+  }
+
+  .compacta th, .compacta td {
+    padding: 0.12rem 0.34rem;
+    font-size: 9.4pt;
+    line-height: 1.22;
+  }
+
+  .compacta table {
+    margin: 0.28rem 0 0.38rem;
+  }
+
+  .compacta img.oled {
+    width: 176px;
+    max-width: 176px;
+  }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+.baixar-pdf {
+  margin: 0 0 1rem 0;
+}
+
+.baixar-pdf a {
+  display: inline-block;
+  background: #1a1a2e;
+  color: #e8a838;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+}
